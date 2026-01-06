@@ -1,0 +1,93 @@
+<html>
+
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="aiolearn.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="text-align: center; background-color: black; "onload="start()">
+
+<br><br><br>
+
+  <div id="div1" onload="showTime()"  style="font-size: 60px;font-family: Arial, Helvetica, sans-serif; color: rgb(107, 226, 178); top: 50%; left: 50%;position: absolute; letter-spacing: 7px; transform: translateX(-50%) translateY(-50%);">
+   0:0:0 
+  </div>
+  
+<script>
+
+     var date=new Date();
+     var h=date.getHours();
+     var m=date.getMinutes();
+     var s=date.getSeconds();
+     var session = "AM";
+
+ var timer1;
+ var flag_start=false;
+
+
+
+    function maryam () {
+    
+   s=s+1;
+
+    if (s>59){
+    m=m+1;
+    s=0;
+    }
+
+    if (m>59){
+    h=h+1;
+    m=0;
+    }
+
+    
+
+    if (h>23){
+    h=0;
+    }
+
+   document.getElementById("div1").innerHTML =h+":"+m+":"+ s;
+    }
+
+    function start(){
+         if (flag_start==false){
+            flag_start==true;
+            timer1=setInterval( maryam ,1000);
+            document.getElementById("btn_start").disabled=true;
+            document.getElementById("btn_stop").disabled=false;
+            document.getElementById("btn_reset").disabled=false;
+         }
+    }
+
+    function stop(){
+        clearInterval(timer1);
+        flag_start=false;
+        document.getElementById("btn_start").disabled=false;
+        document.getElementById("btn_stop").disabled=true;
+    }
+
+    function reset(){
+
+     stop();
+     s=0;
+     m=0;
+     h=0;
+     
+     document.getElementById("div1").innerHTML = '0:0:0';
+     flag_start=false;
+     document.getElementById("btn_start").disabled=false;
+     document.getElementById("btn_stop").disabled=true;
+     document.getElementById("btn_reset").disabled=true;
+    }
+   
+    document.getElementById("MyClockDisplay").innerText = time ;
+    document.getElementById("MyClockDisplay").textContent = time ;
+
+</script>
+
+</body>
+
+</html>
